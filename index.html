@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz 30 de Septiembre</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #000033, #000066);
+    text-align: center;
+    overflow-x: hidden;
+    color: white;
+  }
+
+  /* --- Portada --- */
+  .puerta {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #ff3300;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 1.5s ease-in-out;
+  }
+
+  .puerta img {
+    width: 200px;
+    margin-bottom: 20px;
+  }
+
+  .puerta h2 {
+    color: white;
+    font-size: 2em;
+    text-shadow: 2px 2px 5px black;
+  }
+
+  .puerta.abierta {
+    transform: translateY(-100vh);
+  }
+
+  /* --- Contenido --- */
+  .contenido {
+    display: none;
+    padding: 20px;
+  }
+
+  .contenido.mostrar {
+    display: block;
+  }
+
+  h1 {
+    font-size: 2.5em;
+    margin-top: 20px;
+    color: #00ccff;
+    text-shadow: 2px 2px 5px black;
+  }
+
+  .ramo {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 30px;
+    gap: 15px;
+  }
+
+  .hotwheel {
+    width: 120px;
+    height: 160px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    border: 2px solid #fff;
+    border-radius: 10px;
+  }
+
+  .hotwheel:hover {
+    transform: scale(1.2);
+  }
+
+  #mensaje {
+    margin-top: 40px;
+    font-size: 1.2em;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #fff;
+    padding: 15px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 10px;
+    min-height: 80px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Portada -->
+<div class="puerta" onclick="abrirPuerta()">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Hot_Wheels_logo.svg/320px-Hot_Wheels_logo.svg.png" alt="Hot Wheels">
+  <h2>Toca para abrir tu regalo</h2>
+</div>
+
+<!-- Contenido -->
+<div class="contenido" id="contenido">
+  <h1>Feliz 30 de Septiembre 💙</h1>
+
+  <div class="ramo">
+    <img class="hotwheel" src="https://i.imgur.com/lpFZ0Rm.png" onclick="mostrarMensaje(0)">
+    <img class="hotwheel" src="https://i.imgur.com/D2FQw2h.png" onclick="mostrarMensaje(1)">
+    <img class="hotwheel" src="https://i.imgur.com/0oXQwhD.png" onclick="mostrarMensaje(2)">
+    <img class="hotwheel" src="https://i.imgur.com/1B7e6nD.png" onclick="mostrarMensaje(3)">
+  </div>
+
+  <div id="mensaje">Haz clic en un Hot Wheels para ver tu mensaje especial.</div>
+</div>
+
+<script>
+const mensajes = [
+  "Para mi mejor amigo: Gracias por estar siempre a mi lado, apoyarme en todo momento y compartir tantas risas y aventuras. Eres un amigo único e invaluable.",
+  "Para mi mejor amigo: Tu amistad significa mucho para mí, me has enseñado lo importante que es la lealtad, la paciencia y la alegría de compartir momentos juntos.",
+  "Para mi mejor amigo: Espero que nuestra amistad siga creciendo cada día, que los buenos recuerdos sean muchos y siempre podamos contar el uno con el otro.",
+  "Para mi mejor amigo: Eres alguien que me inspira a ser mejor y me llena de felicidad con tu compañía. Gracias por ser tan especial en mi vida."
+];
+
+function abrirPuerta() {
+  document.querySelector(".puerta").classList.add("abierta");
+  setTimeout(() => {
+    document.getElementById("contenido").classList.add("mostrar");
+  }, 1500);
+}
+
+function mostrarMensaje(i) {
+  document.getElementById("mensaje").innerText = mensajes[i];
+}
+</script>
+
+</body>
+</html>
